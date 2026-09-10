@@ -7,13 +7,14 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/robodreamer/vla-ideas?style=social)](https://github.com/robodreamer/vla-ideas/stargazers)
 
-Toy research prototypes for exploring visual-language-action timing, policy conditioning, and execution under latency. The repository currently contains thirty-two compact experiment tracks plus a lightweight research-notes index:
+Toy research prototypes for exploring visual-language-action timing, policy conditioning, and execution under latency. The repository currently contains thirty-three compact experiment tracks plus a lightweight research-notes index:
 
 - `recap_pi`: RECAP-style advantage-conditioned navigation demos in 2D and 3D.
 - `async_chunking_compare`: a lightweight simulator for comparing synchronous and asynchronous chunked-control strategies under inference delay.
 - `prefix_rl_chunking`: a toy PPO + action-prefix-loss demo inspired by RL-for-chunked-VLA prefix-stability discussions.
 - `path_consistent_safety_filtering`: a PACS-inspired toy comparing path-consistent braking against reactive CBF-like correction for action chunks.
 - `bspline_action_parameterization`: a B-spline Policy-inspired toy comparing dense waypoint chunks against compact continuous B-spline action chunks under speed-up.
+- `frequency_conditioned_action_flow`: a FreqFM-inspired toy comparing time-domain, plain-DCT, spectrum-matched, PSD-balanced, and band-conditioned action-flow surrogates.
 - `turbo_vla_direct_control`: a TurboVLA-inspired direct V+L→A chunk-policy toy comparing 32 Hz direct fusion against lower-rate LLM-bottleneck-style execution.
 - `openvla_oft_systems_toy`: an OpenVLA-OFT-inspired systems toy comparing serial-like action availability with parallel continuous chunks and closed-loop refresh under delayed observations.
 - `explorative_policy_chunks`: an Explorative Modeling/XM-inspired toy showing that best-of-K action chunks, when seeded with candidate diversity, can avoid multimodal BC averaging in one forward pass.
@@ -118,6 +119,10 @@ This repo is organized as a small ideas lab rather than a polished framework. Th
 
 `streaming_action_denoising` models FlashVLA's staggered action-buffer scheduling and cleaner-to-noisier causal coupling. It compares configured throughput, cold start, tracking, chunk-boundary continuity, handoff staleness, and success against isolated, few-step, and future-state-conditioned baselines.
 
+### `frequency_conditioned_action_flow`
+
+`frequency_conditioned_action_flow` tests whether frequency statistics matter when smooth transport and fast insertion corrections share one action chunk. It verifies exact time-versus-plain-DCT equivalence, isolates spectrum-matched sources and PSD-balanced objectives, and records a negative result for a hand-selected low/mid/high-band capacity allocation.
+
 ### `force_feedback_demonstration_quality`
 
 `force_feedback_demonstration_quality` uses matched synthetic haptics-on/off demonstrations for a bimanual fragile-object handoff and insertion. Identical ridge imitation policies test whether force-profile quality, rather than force annotation alone, changes damage, slip/drop, retry, and shifted-object robustness.
@@ -189,7 +194,7 @@ The tracks intentionally isolate different intervention points rather than treat
 | Family | Tracks | Main distinction |
 | --- | --- | --- |
 | Task prompting, transfer, and data interfaces | `demo_prompted_policy`, `video_prompt_shortcut_resistance`, `cross_embodiment_world_model`, `force_embodiment_gap`, `force_feedback_demonstration_quality`, `semantic_program_lineage` | Runtime task prompts, cross-embodiment action semantics, sensor/morphology interfaces, collection-time target quality, and semantic interface lineage are evaluated separately. |
-| Timing, planning, and action delivery | `async_chunking_compare`, `prefix_rl_chunking`, `bspline_action_parameterization`, `turbo_vla_direct_control`, `openvla_oft_systems_toy`, `anticipatory_context_chunking`, `context_chunk_tradeoff`, `streaming_action_denoising`, `instruction_conditioned_async_control`, `attention_gated_chunk_horizon`, `temporal_robustness_transfer` | Planner latency, decoder scheduling, handoff-state compensation, representation, context, adaptive horizon, speed-envelope transfer, and prefix stability are distinct mechanisms. |
+| Timing, planning, and action delivery | `async_chunking_compare`, `prefix_rl_chunking`, `bspline_action_parameterization`, `frequency_conditioned_action_flow`, `turbo_vla_direct_control`, `openvla_oft_systems_toy`, `anticipatory_context_chunking`, `context_chunk_tradeoff`, `streaming_action_denoising`, `instruction_conditioned_async_control`, `attention_gated_chunk_horizon`, `temporal_robustness_transfer` | Planner latency, decoder scheduling, handoff-state compensation, temporal/frequency representation, context, adaptive horizon, speed-envelope transfer, and prefix stability are distinct mechanisms. |
 | Adaptation, prediction, and recovery | `recap_pi`, `explorative_policy_chunks`, `conflict_aware_replay`, `retry_reset_recovery`, `prediction_error_policy_state`, `predictive_error_correction`, `grounded_online_adaptation`, `local_residual_sim2real`, `causal_interaction_memory`, `contact_consequence_prediction` | The update locus ranges from conditioning and candidate selection to consequence prediction, value-based reranking, replay, recovery skills, transient latent inference, policy updates, and fast/slow transition memory. |
 | Safety and diagnostics | `path_consistent_safety_filtering`, `constraint_manifold_action_filter`, `bc_distribution_shift_mysteries`, `configured_failure_audit`, `skill_reset_diagnostics` | Execution filtering, geometric projection, benign closed-loop distribution shift, hidden conditional behavior, and reachability-biased skill evaluation answer different failure questions. |
 
@@ -323,6 +328,13 @@ Run the FlashVLA-inspired streaming action-denoising toy:
 ```bash
 cd /home/andypark/Projects/repos/vla-ideas
 /home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python streaming_action_denoising/run_streaming_action_denoising.py --seed 23 --trials 48 --episode-steps 240
+```
+
+Run the FreqFM-inspired frequency-conditioned action-flow toy:
+
+```bash
+cd /home/andypark/Projects/repos/vla-ideas
+/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python frequency_conditioned_action_flow/run_frequency_conditioned_action_flow.py
 ```
 
 Run the PHABS-inspired force-feedback demonstration toy:
@@ -537,6 +549,13 @@ The experiment scripts write visual outputs and reports directly into the repo s
 - deterministic scheduler, refinement, staleness, continuity, and throughput checks;
 - a generated LaTeX experiment report and rendered PDF.
 
+### `frequency_conditioned_action_flow/outputs`
+
+- paired action-chunk metrics for time-domain, plain DCT, spectrum-matched, PSD-balanced, and band-conditioned variants;
+- insertion, endpoint, low/high-band, spectrum-distortion, context-robustness, paired-uncertainty, and ablation outputs;
+- exact orthogonality, round-trip, coordinate-equivalence, aggregate-recomputation, and rank-allocation checks plus five figures;
+- a source-grounded LaTeX report and rendered PDF.
+
 ### `force_feedback_demonstration_quality/outputs`
 
 - matched haptics-on/off demonstration metrics and 3,600 downstream policy trials;
@@ -730,6 +749,11 @@ vla-ideas/
 │   ├── run_streaming_action_denoising.py
 │   ├── outputs/
 │   └── docs/
+├── frequency_conditioned_action_flow/
+│   ├── run_frequency_conditioned_action_flow.py
+│   ├── verify_package.py
+│   ├── outputs/
+│   └── docs/
 ├── force_feedback_demonstration_quality/
 │   ├── run_force_feedback_demonstration_quality.py
 │   ├── outputs/
@@ -836,6 +860,8 @@ LaTeX reports share one renderer and Docker setup under [`tools/`](tools/). Each
 - [`retry_reset_recovery/docs/retry_reset_recovery_report.pdf`](retry_reset_recovery/docs/retry_reset_recovery_report.pdf)
 - [`streaming_action_denoising/README.md`](streaming_action_denoising/README.md)
 - [`streaming_action_denoising/docs/streaming_action_denoising_report.pdf`](streaming_action_denoising/docs/streaming_action_denoising_report.pdf)
+- [`frequency_conditioned_action_flow/README.md`](frequency_conditioned_action_flow/README.md)
+- [`frequency_conditioned_action_flow/docs/frequency_conditioned_action_flow_report.pdf`](frequency_conditioned_action_flow/docs/frequency_conditioned_action_flow_report.pdf)
 - [`force_feedback_demonstration_quality/README.md`](force_feedback_demonstration_quality/README.md)
 - [`force_feedback_demonstration_quality/docs/force_feedback_demonstration_quality_report.pdf`](force_feedback_demonstration_quality/docs/force_feedback_demonstration_quality_report.pdf)
 - [`contact_consequence_prediction/README.md`](contact_consequence_prediction/README.md)

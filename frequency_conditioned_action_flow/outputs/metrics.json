@@ -1,0 +1,246 @@
+{
+  "experiment": "frequency_conditioned_action_flow",
+  "source": {
+    "paper": "Frequency-Conditioned Flow Matching for VLA Models",
+    "arxiv": "2609.10405",
+    "submitted": "2026-09-09"
+  },
+  "command": "python frequency_conditioned_action_flow/run_frequency_conditioned_action_flow.py",
+  "config": {
+    "seed": 10405,
+    "train_samples": 900,
+    "test_samples": 360,
+    "horizon": 32,
+    "action_dim": 2,
+    "flow_samples_per_action": 3,
+    "inference_sources": 3,
+    "ode_steps": 12,
+    "random_features": 112,
+    "state_projection_dim": 18,
+    "rank_budget": 12,
+    "ridge": 0.0025,
+    "psd_rho": 0.25,
+    "power_floor_fraction": 0.0002,
+    "demo_noise": 0.014,
+    "train_context_noise": 0.018,
+    "success_insertion_rmse": 0.1,
+    "success_endpoint_error": 0.08
+  },
+  "method_specs": {
+    "time_domain_baseline": {
+      "name": "time_domain_baseline",
+      "representation": "time",
+      "matched_source": false,
+      "psd_rho": 0.0,
+      "band_conditioned": false
+    },
+    "plain_dct": {
+      "name": "plain_dct",
+      "representation": "dct",
+      "matched_source": false,
+      "psd_rho": 0.0,
+      "band_conditioned": false
+    },
+    "dct_matched_source": {
+      "name": "dct_matched_source",
+      "representation": "dct",
+      "matched_source": true,
+      "psd_rho": 0.0,
+      "band_conditioned": false
+    },
+    "dct_psd_balanced": {
+      "name": "dct_psd_balanced",
+      "representation": "dct",
+      "matched_source": true,
+      "psd_rho": 0.25,
+      "band_conditioned": false
+    },
+    "frequency_balanced_conditioned": {
+      "name": "frequency_balanced_conditioned",
+      "representation": "dct",
+      "matched_source": true,
+      "psd_rho": 0.25,
+      "band_conditioned": true
+    }
+  },
+  "band_ranks": {
+    "time_domain_baseline": {
+      "global": 12
+    },
+    "plain_dct": {
+      "global": 12
+    },
+    "dct_matched_source": {
+      "global": 12
+    },
+    "dct_psd_balanced": {
+      "global": 12
+    },
+    "frequency_balanced_conditioned": {
+      "low": 6,
+      "mid": 3,
+      "high": 3
+    }
+  },
+  "default_metrics": {
+    "time_domain_baseline": {
+      "method": "time_domain_baseline",
+      "label": "Time-domain baseline",
+      "context_noise": 0.0,
+      "overall_rmse": 0.5319546338455666,
+      "overall_rmse_sem": 0.0027954256627633115,
+      "transport_rmse": 0.5252965512272714,
+      "transport_rmse_sem": 0.003435174232482294,
+      "insertion_rmse": 0.5367886962637368,
+      "insertion_rmse_sem": 0.004031810925350167,
+      "endpoint_error": 0.32527604886431905,
+      "endpoint_error_sem": 0.009254135513267604,
+      "low_band_rmse": 0.52642605140569,
+      "low_band_rmse_sem": 0.006771938047171369,
+      "high_band_rmse": 0.5269359457546491,
+      "high_band_rmse_sem": 0.0036323716830826327,
+      "high_energy_ratio": 271.6440998765641,
+      "high_energy_ratio_sem": 8.024517540829695,
+      "success": 0.0,
+      "success_sem": 0.0,
+      "path_spectrum_distortion": 1.7818032980292065,
+      "rank_budget": 12,
+      "retained_parameter_proxy": 2844
+    },
+    "plain_dct": {
+      "method": "plain_dct",
+      "label": "Plain DCT",
+      "context_noise": 0.0,
+      "overall_rmse": 0.5319546338455664,
+      "overall_rmse_sem": 0.0027954256627633037,
+      "transport_rmse": 0.525296551227271,
+      "transport_rmse_sem": 0.0034351742324822887,
+      "insertion_rmse": 0.5367886962637367,
+      "insertion_rmse_sem": 0.004031810925350151,
+      "endpoint_error": 0.32527604886431943,
+      "endpoint_error_sem": 0.009254135513267616,
+      "low_band_rmse": 0.5264260514056898,
+      "low_band_rmse_sem": 0.0067719380471713275,
+      "high_band_rmse": 0.5269359457546487,
+      "high_band_rmse_sem": 0.0036323716830826335,
+      "high_energy_ratio": 271.64409987656387,
+      "high_energy_ratio_sem": 8.024517540829708,
+      "success": 0.0,
+      "success_sem": 0.0,
+      "path_spectrum_distortion": 1.7818032980292065,
+      "rank_budget": 12,
+      "retained_parameter_proxy": 2844
+    },
+    "dct_matched_source": {
+      "method": "dct_matched_source",
+      "label": "DCT + matched source",
+      "context_noise": 0.0,
+      "overall_rmse": 0.05728769787780258,
+      "overall_rmse_sem": 0.0009235396091138388,
+      "transport_rmse": 0.048570729617802934,
+      "transport_rmse_sem": 0.0010161590701457338,
+      "insertion_rmse": 0.06707860772423115,
+      "insertion_rmse_sem": 0.0009773676049901821,
+      "endpoint_error": 0.06233695119142956,
+      "endpoint_error_sem": 0.0016841373597536091,
+      "low_band_rmse": 0.11285319362362374,
+      "low_band_rmse_sem": 0.002733753221086124,
+      "high_band_rmse": 0.04052975627873196,
+      "high_band_rmse_sem": 0.0005485360245029928,
+      "high_energy_ratio": 0.8324966712076687,
+      "high_energy_ratio_sem": 0.025863980082460446,
+      "success": 0.7416666666666667,
+      "success_sem": 0.023101882993242954,
+      "path_spectrum_distortion": 1.1221492485224971e-17,
+      "rank_budget": 12,
+      "retained_parameter_proxy": 2844
+    },
+    "dct_psd_balanced": {
+      "method": "dct_psd_balanced",
+      "label": "DCT + PSD-balanced loss",
+      "context_noise": 0.0,
+      "overall_rmse": 0.05733909485929604,
+      "overall_rmse_sem": 0.0009219251208652294,
+      "transport_rmse": 0.04863566080972748,
+      "transport_rmse_sem": 0.0010147715522440784,
+      "insertion_rmse": 0.06711991410969341,
+      "insertion_rmse_sem": 0.0009753414347541921,
+      "endpoint_error": 0.06250444647451704,
+      "endpoint_error_sem": 0.0016856077808734774,
+      "low_band_rmse": 0.11311033170779604,
+      "low_band_rmse_sem": 0.002728259330021007,
+      "high_band_rmse": 0.04050059148975892,
+      "high_band_rmse_sem": 0.0005485597230709717,
+      "high_energy_ratio": 0.8343452162455385,
+      "high_energy_ratio_sem": 0.025929249295552525,
+      "success": 0.7388888888888889,
+      "success_sem": 0.02318221984399583,
+      "path_spectrum_distortion": 1.1221492485224971e-17,
+      "rank_budget": 12,
+      "retained_parameter_proxy": 2844
+    },
+    "frequency_balanced_conditioned": {
+      "method": "frequency_balanced_conditioned",
+      "label": "Frequency-balanced + conditioned",
+      "context_noise": 0.0,
+      "overall_rmse": 0.05969972291788712,
+      "overall_rmse_sem": 0.0009158494163787228,
+      "transport_rmse": 0.04999266898252814,
+      "transport_rmse_sem": 0.000990221956484502,
+      "insertion_rmse": 0.07054223068956068,
+      "insertion_rmse_sem": 0.00101633471756832,
+      "endpoint_error": 0.06772323119304845,
+      "endpoint_error_sem": 0.0017695063936753242,
+      "low_band_rmse": 0.12051408309023823,
+      "low_band_rmse_sem": 0.0026735596359949063,
+      "high_band_rmse": 0.041094115811674,
+      "high_band_rmse_sem": 0.0005420369762020167,
+      "high_energy_ratio": 0.7784167720573343,
+      "high_energy_ratio_sem": 0.024278911380254096,
+      "success": 0.6666666666666666,
+      "success_sem": 0.024879779028735866,
+      "path_spectrum_distortion": 1.1221492485224971e-17,
+      "rank_budget": 12,
+      "retained_parameter_proxy": 2298
+    }
+  },
+  "paired_full_vs_matched": {
+    "success": {
+      "mean_delta": -0.075,
+      "sem": 0.02024589629850314,
+      "normal_95ci_low": -0.11468195674506615,
+      "normal_95ci_high": -0.03531804325493384,
+      "paired_samples": 360
+    },
+    "insertion_rmse": {
+      "mean_delta": 0.0034636229653295467,
+      "sem": 0.0004787381833583484,
+      "normal_95ci_low": 0.002525296125947184,
+      "normal_95ci_high": 0.00440194980471191,
+      "paired_samples": 360
+    },
+    "high_band_rmse": {
+      "mean_delta": 0.0005643595329420366,
+      "sem": 0.00012892765156868776,
+      "normal_95ci_low": 0.00031166133586740856,
+      "normal_95ci_high": 0.0008170577300166647,
+      "paired_samples": 360
+    }
+  },
+  "sanity_checks": {
+    "dct_orthogonality_max_abs_error": 2.0016341153096742e-15,
+    "dct_round_trip_max_abs_error": 5.218048215738236e-15,
+    "time_vs_plain_dct_max_prediction_gap": 8.365530490550555e-14,
+    "action_spectrum_dynamic_range_decades": 3.8524554236026307,
+    "matched_source_reduces_path_distortion": true,
+    "full_variant_improves_high_band_rmse_over_plain_dct": true,
+    "full_variant_improves_insertion_rmse_over_plain_dct": true,
+    "all_metrics_finite": true
+  },
+  "claim_boundary": [
+    "The model is random-feature ridge regression with fitted-response low-rank compression, not a VLA or trained neural action expert.",
+    "The full toy variant uses explicit frequency-band rank allocation as a spectral-conditioning surrogate.",
+    "No classifier-free guidance module or real robot success rate is reproduced.",
+    "DCT alone is expected to be numerically equivalent to the time baseline under the paired orthonormal setup."
+  ]
+}

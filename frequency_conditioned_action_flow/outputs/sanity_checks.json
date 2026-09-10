@@ -1,0 +1,10 @@
+{
+  "dct_orthogonality_max_abs_error": 2.0016341153096742e-15,
+  "dct_round_trip_max_abs_error": 5.218048215738236e-15,
+  "time_vs_plain_dct_max_prediction_gap": 8.365530490550555e-14,
+  "action_spectrum_dynamic_range_decades": 3.8524554236026307,
+  "matched_source_reduces_path_distortion": true,
+  "full_variant_improves_high_band_rmse_over_plain_dct": true,
+  "full_variant_improves_insertion_rmse_over_plain_dct": true,
+  "all_metrics_finite": true
+}

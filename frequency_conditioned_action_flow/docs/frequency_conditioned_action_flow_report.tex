@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+
+\hypersetup{hypertexnames=false,colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+\title{Frequency-Conditioned Action Flow:\\A Deterministic Transport--Insertion Toy}
+\author{Andy Park}
+\date{September 10, 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\begin{abstract}
+FreqFM conditions action flow matching on the frequency statistics of demonstration chunks. This note isolates that mechanism in a deterministic random-feature ridge toy whose actions combine large, smooth transport with small, fast terminal insertion corrections. An orthonormal DCT alone is numerically equivalent to the paired temporal baseline. Matching source power to the action spectrum removes reference-path spectral distortion and drives the useful local gain. PSD normalization is nearly neutral, while a hand-selected frequency-band rank allocation is a negative result. Matched source alone reaches 74.2\% thresholded success versus 0\% for the deliberately scale-mismatched white-source baselines. This is not a VLA, neural FreqFM reproduction, or robot benchmark.
+\end{abstract}
+
+\section{Source-grounded motivation}
+FreqFM represents smooth action dimensions with a horizon-axis orthonormal DCT-II and estimates per-frequency, per-action-dimension power from offline actions \cite{freqfm}. Its source coefficients are sampled with this empirical power, its velocity-regression errors are tempered by PSD-derived scales, and its classifier-free-guidance residuals are projected into frequency-normalized transport budgets. The paper reports gains over paired temporal-flow baselines on LIBERO, LIBERO-Plus, VLA-Arena, and six real-robot tasks; its real-robot discussion specifically associates larger gains with fine terminal alignment stages. Those are source results, not local measurements.
+
+The toy asks whether the first two training mechanisms and a finite-capacity spectral-conditioning surrogate help when low-energy, high-frequency corrections matter despite being dominated by smooth transport power.
+
+\section{Toy construction}
+Each context $c\in\mathbb{R}^{8}$ controls a 32-step, two-dimensional action chunk. The first component is a smooth transport profile built from DC and low-order sinusoidal terms. Over the final 38\% of the chunk, a compact envelope adds a smaller oscillatory insertion correction and a terminal pulse. Demonstration noise is small and temporally correlated. The resulting mean DCT power spans 3.85 decades.
+
+Let $C$ be an orthonormal DCT-II matrix and let $T=C\otimes I_2$. Temporal chunks $a$ and frequency coefficients $\tilde a$ satisfy
+\begin{equation}
+\tilde a = Ta, \qquad a=T^\top\tilde a.
+\end{equation}
+For source $z_0$, target $z_1$, and interpolation time $t$, the training path and velocity are
+\begin{equation}
+z_t=(1-t)z_0+t z_1, \qquad u_t=z_1-z_0.
+\end{equation}
+A deterministic random-feature map consumes context, $t$, and a paired projection of $z_t$. Ridge regression fits the velocity field, after which predictions are projected onto a fitted-response rank budget of 12. This avoids making the compression depend directly on arbitrary coefficient scaling. Inference uses 12 Euler steps and averages three paired source samples.
+
+\paragraph{Methods.}
+The temporal and plain-DCT rows use white unit-variance sources and global fitted-response rank compression. The matched-source row samples $\tilde z_{0,k,d}\sim\mathcal{N}(0,P_{k,d})$, where $P$ is the training second moment. The PSD-balanced row scales errors by $(P+\epsilon)^{-\rho/2}$ with $\rho=0.25$, matching the paper's tempered exponent. The full frequency-conditioned surrogate uses the same source and scaling but assigns the total rank budget as 6/3/3 across low/mid/high bands. This explicit allocation is not part of FreqFM's neural architecture; it makes finite bottleneck allocation observable.
+
+\paragraph{Fairness boundary.}
+The temporal and plain-DCT state projections are exact coordinate transforms and use paired random draws. Therefore DCT alone should not gain in this linear orthonormal setup. The spectrum-conditioned rows deliberately change the source path, and the final row also changes rank allocation. No classifier-free-guidance branch is trained, so spectral transport-budgeted CFG is omitted.
+
+\section{Metrics}
+Continuous metrics are action RMSE, transport-window RMSE, insertion-window RMSE, terminal five-step mean-action error, low/high-band DCT RMSE, and predicted/true high-band energy ratio. Thresholded success requires insertion RMSE below 0.10 and terminal error below 0.08. Context robustness adds Gaussian perturbations of standard deviation 0.04, 0.08, and 0.14. An analytical path metric compares the normalized DCT power shape along the source--target interpolation with the target spectrum.
+
+\section{Results}
+The checked run uses 900 training and 360 held-out chunks.
+\begin{verbatim}
+cd /home/andypark/Projects/repos/vla-ideas
+/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+  frequency_conditioned_action_flow/run_frequency_conditioned_action_flow.py
+\end{verbatim}
+
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & Success (\%) & Overall RMSE & Insertion RMSE & High-band RMSE & Endpoint error & Path distortion \\
+\midrule
+Time-domain baseline & 0.0 & 0.532 & 0.5368 & 0.5269 & 0.3253 & 1.782 \\
+Plain DCT & 0.0 & 0.532 & 0.5368 & 0.5269 & 0.3253 & 1.782 \\
+DCT + matched source & \textbf{74.2} & \textbf{0.0573} & \textbf{0.0671} & 0.04053 & \textbf{0.0623} & 0.000 \\
+DCT + PSD-balanced loss & 73.9 & 0.0573 & 0.0671 & \textbf{0.04050} & 0.0625 & 0.000 \\
+Frequency-balanced + conditioned & 66.7 & 0.0597 & 0.0705 & 0.04109 & 0.0677 & 0.000 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Default held-out results. Path distortion is mean absolute log$_{10}$ spectrum-shape error across four interpolation times.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../outputs/method_comparison.png}
+\caption{Thresholded success and continuous reconstruction metrics. Error bars are standard errors over 360 held-out contexts.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../outputs/frequency_diagnostics.png}
+\caption{The action spectrum is strongly concentrated. Source matching removes path-spectrum mismatch; the configured band bottleneck does not improve held-out error.}
+\end{figure}
+
+\section{Ablations and interpretation}
+The DCT round-trip error is $5.22\times10^{-15}$, and the maximum temporal-versus-plain-DCT prediction difference is $8.37\times10^{-14}$. Thus the basis alone is not credited with a gain. A white source has mean path spectrum distortion 1.782 log$_{10}$ units; source power matching makes the relative second-moment shape constant along the analytical path, yielding numerical zero distortion.
+
+Matched source is the dominant mechanism in this deliberately scale-mismatched toy. PSD normalization is effectively neutral: compared with matched source, it changes high-band RMSE only from 0.04053 to 0.04050 and leaves insertion error and success nearly unchanged. The explicit 6/3/3 band allocation is a negative result, worsening insertion RMSE to 0.0705 and thresholded success to 66.7\%. Relative to matched source alone, the paired success delta is $-7.5\pm2.0$ percentage points with a normal 95\% interval of $[-11.5,-3.5]$. This configured toy therefore supports spectrum-matched source scaling but not its hand-selected capacity allocation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{../outputs/representative_action_chunk.png}
+\caption{Representative action dimensions. The shaded region contains terminal insertion corrections.}
+\end{figure}
+
+At context-noise standard deviation 0.14, matched source and PSD balancing remain close (45.8\% and 46.1\% success), while the band-conditioned surrogate reaches 41.4\%. The local robustness sweep reinforces the negative result for the hand-selected band allocation.
+
+\section{Limitations}
+\begin{itemize}[leftmargin=1.5em]
+\item Fixed random features, ridge fitting, and fitted-response low-rank compression are not a neural action expert or VLA.
+\item The unit white source is intentionally mismatched to a highly concentrated synthetic spectrum, exaggerating the source effect.
+\item Frequency conditioning is represented by explicit band-wise rank allocation, not by FreqFM's unchanged action-expert architecture.
+\item PSD scaling is fixed; the paper's learned per-coefficient log scales are omitted.
+\item There is no conditional/unconditional model pair, so spectral transport-budgeted classifier-free guidance is not tested.
+\item The environment has no images, language, contacts, force feedback, closed-loop replanning, or multimodal demonstrations.
+\item One seed, fixed band boundaries, a 6/3/3 allocation, and thresholded success are a configured demonstration rather than a general hyperparameter result. Continuous errors and paired trial CSVs are the primary evidence.
+\end{itemize}
+
+\section{Reproducibility artifacts}
+The package writes per-trial and aggregate CSVs, configured ablations, path-spectrum diagnostics, source-spread metrics, paired uncertainty, JSON configuration and sanity checks, five PNG figures, this TeX source, and the rendered PDF. The verifier recomputes aggregate metrics and paired deltas from trial rows, cross-checks both sanity files, validates rank allocations, and inspects the rendered artifacts.
+
+\begin{thebibliography}{9}
+\bibitem{freqfm}
+H. Niu, S. Dong, H. Liu, P. Lin, and W. Chuang.
+\emph{Frequency-Conditioned Flow Matching for VLA Models}.
+arXiv:2609.10405, submitted September 9, 2026.
+\url{https://arxiv.org/abs/2609.10405}
+\end{thebibliography}
+
+\end{document}
