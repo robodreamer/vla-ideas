@@ -20,7 +20,7 @@
     "hard_force_limit": 4.3,
     "max_steps": 58,
     "mode": "full",
-    "output_dir": "/home/andypark/Projects/repos/vla-ideas/contact_consequence_prediction/outputs",
+    "output_dir": "contact_consequence_prediction/outputs",
     "robustness_levels": [
       0.7,
       1.0,

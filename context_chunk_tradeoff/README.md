@@ -11,15 +11,14 @@ This is an explanatory, falsifiable control toy. It is not a reproduction of a p
 ## Run
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   context_chunk_tradeoff/run_context_chunk_tradeoff.py --trials 120 --seed 17
 ```
 
 Fast deterministic smoke run:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   context_chunk_tradeoff/run_context_chunk_tradeoff.py --smoke --seed 17
 ```
 

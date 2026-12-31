@@ -22,7 +22,6 @@ Notes:
 Run:
 
 ```bash
-cd /home/andypark/Projects/playground/vla-ideas
 recap_pi/.venv/bin/python async_chunking_compare/run_async_chunking_compare.py
 ```
 

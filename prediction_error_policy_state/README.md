@@ -48,11 +48,10 @@ Success requires tail tracking RMSE below `0.255` and final target distance belo
 Use a Python environment with NumPy and Matplotlib:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   -m py_compile prediction_error_policy_state/run_prediction_error_policy_state.py
 
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   prediction_error_policy_state/run_prediction_error_policy_state.py \
   --seed 23 --trials 48
 ```

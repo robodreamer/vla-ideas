@@ -65,16 +65,15 @@ Codebase references checked:
 Use any Python environment with `torch`, `numpy`, and `matplotlib`:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-python prefix_rl_chunking/run_prefix_rl_chunking.py
-python prefix_rl_chunking/run_prefix_rl_pickplace_2d.py
+recap_pi/.venv/bin/python prefix_rl_chunking/run_prefix_rl_chunking.py
+recap_pi/.venv/bin/python prefix_rl_chunking/run_prefix_rl_pickplace_2d.py
 ```
 
 For fast smoke tests:
 
 ```bash
-python prefix_rl_chunking/run_prefix_rl_chunking.py --quick
-python prefix_rl_chunking/run_prefix_rl_pickplace_2d.py --quick
+recap_pi/.venv/bin/python prefix_rl_chunking/run_prefix_rl_chunking.py --quick
+recap_pi/.venv/bin/python prefix_rl_chunking/run_prefix_rl_pickplace_2d.py --quick
 ```
 
 Render the LaTeX report:
@@ -104,7 +103,7 @@ See `docs/blog_outcome_mapping.md` for the explicit speed/reliability/robustness
 
 ## Latest verified runs
 
-Using the local Python environment at `/home/andypark/Projects/hmnd-repos/hmnd/hmnd_robot/.pixi/envs/default/bin/python3.11`:
+Using the shared recap_pi environment (`recap_pi/.venv/bin/python`):
 
 1D reacher:
 

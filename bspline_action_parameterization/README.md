@@ -35,14 +35,13 @@ Implementation clues used for this toy:
 Use a Python environment with `numpy`, `scipy`, and `matplotlib`:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python bspline_action_parameterization/run_bspline_action_toy.py --trials 160
+recap_pi/.venv/bin/python bspline_action_parameterization/run_bspline_action_toy.py --trials 160
 ```
 
 For a quick smoke test:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python bspline_action_parameterization/run_bspline_action_toy.py --quick
+recap_pi/.venv/bin/python bspline_action_parameterization/run_bspline_action_toy.py --quick
 ```
 
 ## Outputs
@@ -65,7 +64,7 @@ The generated writeup and LaTeX report live at:
 Command:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python bspline_action_parameterization/run_bspline_action_toy.py --trials 160
+recap_pi/.venv/bin/python bspline_action_parameterization/run_bspline_action_toy.py --trials 160
 ```
 
 Results:

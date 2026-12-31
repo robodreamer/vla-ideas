@@ -58,7 +58,7 @@ Verified full run from the repository root:
 
 ```bash
 PYTHONWARNINGS=error \
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   contact_consequence_prediction/run_contact_consequence_prediction.py \
   --mode full
 ```
@@ -67,7 +67,7 @@ Quick run without replacing checked outputs:
 
 ```bash
 PYTHONWARNINGS=error \
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   contact_consequence_prediction/run_contact_consequence_prediction.py \
   --mode quick --output-dir /tmp/contact_consequence_prediction_quick
 ```
@@ -76,7 +76,7 @@ Mechanism sanity mode:
 
 ```bash
 PYTHONWARNINGS=error \
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   contact_consequence_prediction/run_contact_consequence_prediction.py \
   --mode sanity --output-dir /tmp/contact_consequence_prediction_sanity
 ```

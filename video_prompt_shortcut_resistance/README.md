@@ -36,11 +36,10 @@ Compared methods:
 
 ## Run
 
-Use the repository's existing `dhb-xr` Python environment (NumPy, Matplotlib, and PyTorch are already available):
+Use the shared recap_pi environment from the repository root:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-PY=/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python
+PY=recap_pi/.venv/bin/python
 ```
 
 Tiny sanity/smoke run:

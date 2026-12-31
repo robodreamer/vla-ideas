@@ -55,8 +55,7 @@ Three small neural regressors are trained on synthetic on-policy-like transition
 ## Verification command
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   anticipatory_context_chunking/run_anticipatory_context_chunking.py \
   --seed 17 --trials 80 --train-samples 12000 --val-samples 2500 --train-steps 650
 ```

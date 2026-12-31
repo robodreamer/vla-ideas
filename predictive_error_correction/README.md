@@ -35,8 +35,7 @@ The history models are trained by deterministic ridge regression on 180 oracle-c
 ## Run
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   predictive_error_correction/run_predictive_error_correction.py \
   --seed 23 --trials 64 --train-episodes 180
 ```
@@ -44,7 +43,7 @@ cd /home/andypark/Projects/repos/vla-ideas
 Smoke test:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   predictive_error_correction/run_predictive_error_correction.py --smoke
 ```
 

@@ -28,8 +28,7 @@ The source-grounded recipe and the boundary between reported paper results and t
 ## Run
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python openvla_oft_systems_toy/run_openvla_oft_systems_toy.py --seed 17 --trials 96
+recap_pi/.venv/bin/python openvla_oft_systems_toy/run_openvla_oft_systems_toy.py --seed 17 --trials 96
 ```
 
 Outputs are written to `openvla_oft_systems_toy/outputs/`:

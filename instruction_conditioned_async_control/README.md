@@ -72,9 +72,8 @@ The central scheduling comparison is `sync_instruction` versus `async_online`: t
 Full deterministic paired evaluation used for the checked outputs:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
 PYTHONWARNINGS=error MPLBACKEND=Agg \
-  /home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+  recap_pi/.venv/bin/python \
   instruction_conditioned_async_control/run_instruction_conditioned_async_control.py \
   --seed 41 --trials 64 --episode-steps 260
 ```
@@ -82,10 +81,9 @@ PYTHONWARNINGS=error MPLBACKEND=Agg \
 Smoke run without overwriting checked outputs:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
 rm -rf /tmp/instruction-conditioned-async-control-smoke
 PYTHONWARNINGS=error MPLBACKEND=Agg \
-  /home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+  recap_pi/.venv/bin/python \
   instruction_conditioned_async_control/run_instruction_conditioned_async_control.py \
   --smoke --trials 4 --episode-steps 120 \
   --output-dir /tmp/instruction-conditioned-async-control-smoke --no-report
@@ -94,10 +92,9 @@ PYTHONWARNINGS=error MPLBACKEND=Agg \
 Render and verify the real PDF/artifacts:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
 ./instruction_conditioned_async_control/docs/render_pdf.sh
 PYTHONWARNINGS=error \
-  /home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+  recap_pi/.venv/bin/python \
   instruction_conditioned_async_control/verify_package.py
 ```
 

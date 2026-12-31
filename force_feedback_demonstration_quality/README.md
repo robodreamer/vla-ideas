@@ -39,8 +39,7 @@ The crossed condition makes the claim boundary sharper. Comparing it with `force
 Dependencies are only NumPy and Matplotlib.
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   force_feedback_demonstration_quality/run_force_feedback_demonstration_quality.py \
   --seed 37 --demo-scenarios 72 --demo-repeats 2 \
   --eval-trials-per-shift 180
@@ -49,7 +48,7 @@ cd /home/andypark/Projects/repos/vla-ideas
 Sanity check only:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   force_feedback_demonstration_quality/run_force_feedback_demonstration_quality.py \
   --sanity-only
 ```
@@ -57,7 +56,7 @@ Sanity check only:
 Small smoke sweep:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   force_feedback_demonstration_quality/run_force_feedback_demonstration_quality.py \
   --quick --output-dir /tmp/force_feedback_quick
 ```

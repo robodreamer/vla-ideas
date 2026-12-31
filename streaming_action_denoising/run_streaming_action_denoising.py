@@ -1006,13 +1006,12 @@ def main() -> None:
         make_plots(cfg, summary, systems, representative, output_dir)
 
     command = (
-        "/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python "
+        "recap_pi/.venv/bin/python "
         "streaming_action_denoising/run_streaming_action_denoising.py "
         f"--seed {cfg.seed} --trials {cfg.trials} --episode-steps {cfg.episode_steps}"
     )
     report_command = (
-        "cd /home/andypark/Projects/repos/vla-ideas\n"
-        "/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \\\n"
+        "recap_pi/.venv/bin/python \\\n"
         "  streaming_action_denoising/run_streaming_action_denoising.py \\\n"
         f"  --seed {cfg.seed} --trials {cfg.trials} --episode-steps {cfg.episode_steps}"
     )

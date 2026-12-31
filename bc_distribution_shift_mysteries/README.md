@@ -22,8 +22,7 @@ This is an explanatory toy, not a reproduction of the source benchmark, a flow-m
 Full deterministic sweep:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   bc_distribution_shift_mysteries/run_bc_distribution_shift_mysteries.py \
   --seed 17 --eval-episodes 96
 ```
@@ -31,7 +30,7 @@ cd /home/andypark/Projects/repos/vla-ideas
 Fast smoke run:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   bc_distribution_shift_mysteries/run_bc_distribution_shift_mysteries.py \
   --smoke --seed 17
 ```

@@ -35,14 +35,13 @@ Implementation clues used for this toy:
 Use a Python environment with `numpy` and `matplotlib`:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python path_consistent_safety_filtering/run_pacs_toy.py --trials 180
+recap_pi/.venv/bin/python path_consistent_safety_filtering/run_pacs_toy.py --trials 180
 ```
 
 For a quick smoke test:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python path_consistent_safety_filtering/run_pacs_toy.py --quick
+recap_pi/.venv/bin/python path_consistent_safety_filtering/run_pacs_toy.py --quick
 ```
 
 ## Outputs
@@ -59,7 +58,7 @@ Generated files live in `path_consistent_safety_filtering/outputs/`:
 Command:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python path_consistent_safety_filtering/run_pacs_toy.py --trials 180
+recap_pi/.venv/bin/python path_consistent_safety_filtering/run_pacs_toy.py --trials 180
 ```
 
 Results:

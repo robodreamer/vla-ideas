@@ -14,8 +14,7 @@ The limitation is explicit: this is **not** evidence that best-of-K alone discov
 Run:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python explorative_policy_chunks/run_explorative_policy_toy.py --steps 900
+recap_pi/.venv/bin/python explorative_policy_chunks/run_explorative_policy_toy.py --steps 900
 ```
 
 Outputs are written to `explorative_policy_chunks/outputs/`:

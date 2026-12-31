@@ -1194,9 +1194,8 @@ def run_experiment(cfg: Config, output_dir: pathlib.Path, write_report: bool) ->
         f"--seed {cfg.seed} --trials {cfg.trials} --episode-steps {cfg.episode_steps}"
     )
     report_command = (
-        "cd /home/andypark/Projects/repos/vla-ideas\n"
         "PYTHONWARNINGS=error MPLBACKEND=Agg \\\n"
-        "  /home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \\\n"
+        "  recap_pi/.venv/bin/python \\\n"
         "  instruction_conditioned_async_control/\\\n"
         "  run_instruction_conditioned_async_control.py \\\n"
         f"  --seed {cfg.seed} --trials {cfg.trials} --episode-steps {cfg.episode_steps}"

@@ -52,7 +52,7 @@ All replay methods use the same 25% replay share in each training minibatch. Buf
 From the repository root, using the existing shared Python environment:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   conflict_aware_replay/run_conflict_aware_replay.py \
   --seed 17 --seeds 6 \
   --train-episodes 12 --val-episodes 5 --eval-rollouts 32 \
@@ -63,7 +63,7 @@ From the repository root, using the existing shared Python environment:
 Smoke test without replacing the full outputs:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   conflict_aware_replay/run_conflict_aware_replay.py \
   --smoke --seeds 2 --buffer-sizes 12 32 \
   --output-dir /tmp/conflict_aware_replay_smoke

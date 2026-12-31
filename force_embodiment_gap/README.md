@@ -47,16 +47,15 @@ Expert demonstrations use feedback rules, then deterministic Extra Trees regress
 Use the repository's existing shared Python environment:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
 
 # Fast end-to-end check (overwrites outputs with reduced metrics)
 PYTHONWARNINGS=error \
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   force_embodiment_gap/run_force_embodiment_gap.py --smoke --seed 31
 
 # Full deterministic run used for the checked-in artifacts
 PYTHONWARNINGS=error \
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   force_embodiment_gap/run_force_embodiment_gap.py \
   --seed 31 --train-episodes 180 --validation-episodes 45 \
   --eval-episodes 120 --sweep-episodes 32

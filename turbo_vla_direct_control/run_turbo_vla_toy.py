@@ -664,8 +664,7 @@ The rendered observation contains the cursor/object, a central keep-out obstacle
 ## Run
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python turbo_vla_direct_control/run_turbo_vla_toy.py --train-steps 480 --eval-episodes 200
+recap_pi/.venv/bin/python turbo_vla_direct_control/run_turbo_vla_toy.py --train-steps 480 --eval-episodes 200
 ```
 
 Outputs are written to `turbo_vla_direct_control/outputs/`, including:

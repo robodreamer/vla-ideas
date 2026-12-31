@@ -19,9 +19,8 @@ This is an explanatory action-filter benchmark, **not** a reproduction of PR-MPP
 ## Run
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
 PYTHONWARNINGS=error \
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   constraint_manifold_action_filter/run_constraint_manifold_action_filter.py \
   --seed 23 --trials 120 --train-samples 7000 --test-samples 1400
 ```
@@ -29,7 +28,7 @@ PYTHONWARNINGS=error \
 Fast verification:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   constraint_manifold_action_filter/run_constraint_manifold_action_filter.py \
   --smoke --seed 23
 ```

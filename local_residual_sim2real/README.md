@@ -44,14 +44,14 @@ The safe-set filter projects a proposed command toward the nominal prior command
 From the repository root, using the existing shared environment:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python -W error \
+recap_pi/.venv/bin/python -W error \
   local_residual_sim2real/run_local_residual_sim2real.py
 ```
 
 Smoke test without replacing full outputs:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python -W error \
+recap_pi/.venv/bin/python -W error \
   local_residual_sim2real/run_local_residual_sim2real.py \
   --smoke --output-dir /tmp/local_residual_sim2real_smoke
 ```

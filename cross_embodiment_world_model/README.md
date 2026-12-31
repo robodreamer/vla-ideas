@@ -73,7 +73,7 @@ Candidate reranking is a one-step analogue of using a world model to discriminat
 Full deterministic sweep from the repository root:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   cross_embodiment_world_model/run_cross_embodiment_world_model.py \
   --seed 23 --seeds 8 \
   --source-episodes 150 --target-pool-episodes 48 \
@@ -85,7 +85,7 @@ Full deterministic sweep from the repository root:
 Smoke test without replacing the checked outputs:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   cross_embodiment_world_model/run_cross_embodiment_world_model.py \
   --smoke --output-dir /tmp/cross_embodiment_world_model_smoke
 ```

@@ -51,14 +51,14 @@ The adapter and anchor pathways are gated by red-mark presence. Since the source
 From the repository root, using the existing shared environment:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   grounded_online_adaptation/run_grounded_online_adaptation.py
 ```
 
 Smoke test without replacing the full outputs:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   grounded_online_adaptation/run_grounded_online_adaptation.py \
   --smoke --output-dir /tmp/grounded_online_adaptation_smoke
 ```

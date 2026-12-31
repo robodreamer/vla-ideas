@@ -21,8 +21,7 @@ The post frames a video demonstration as an in-context task specification and em
 ## Run
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   demo_prompted_policy/run_demo_prompted_policy.py \
   --seed 23 --trials-per-cell 6
 ```

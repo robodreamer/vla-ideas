@@ -86,7 +86,7 @@
       "object_accuracy": 0.96,
       "tpr": 0.97
     },
-    "output_dir": "/home/andypark/Projects/repos/vla-ideas/retry_reset_recovery/outputs",
+    "output_dir": "retry_reset_recovery/outputs",
     "seed": 29,
     "smoke": false,
     "train_demos": 48,

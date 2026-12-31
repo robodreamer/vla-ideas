@@ -44,8 +44,7 @@ The cleanest decoder-only ablation is `streaming_no_causal` versus `streaming_ca
 Full deterministic sweep used for the checked outputs:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   streaming_action_denoising/run_streaming_action_denoising.py \
   --seed 23 --trials 48 --episode-steps 240
 ```
@@ -54,7 +53,7 @@ Smoke test without overwriting the checked report:
 
 ```bash
 rm -rf /tmp/streaming-action-denoising-smoke
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   streaming_action_denoising/run_streaming_action_denoising.py \
   --smoke --trials 3 --episode-steps 96 \
   --output-dir /tmp/streaming-action-denoising-smoke --no-report

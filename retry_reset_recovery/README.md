@@ -28,9 +28,8 @@ The task places three objects in sequence. Paired scenarios include clean execut
 Full checked run:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
 PYTHONWARNINGS=error \
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   retry_reset_recovery/run_retry_reset_recovery.py \
   --seed 29 --trials 120 --train-demos 48 --max-steps 230
 ```
@@ -39,7 +38,7 @@ Smoke test without overwriting the checked outputs:
 
 ```bash
 PYTHONWARNINGS=error \
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   retry_reset_recovery/run_retry_reset_recovery.py \
   --smoke --seed 29 --output-dir /tmp/retry-reset-smoke
 ```

@@ -51,8 +51,7 @@ The state-error and ensemble methods are deliberately lightweight proxies. They 
 Use a Python environment with NumPy and Matplotlib. The environment used for the checked artifacts was:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   attention_gated_chunk_horizon/run_attention_gated_chunk_horizon.py \
   --mode full --seed 31
 ```
@@ -61,12 +60,12 @@ Available modes:
 
 ```bash
 # Fast mechanism check; write outside the checked output directory.
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   attention_gated_chunk_horizon/run_attention_gated_chunk_horizon.py \
   --mode sanity --seed 31 --output-dir /tmp/attention_gated_sanity
 
 # Moderate paired evaluation.
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   attention_gated_chunk_horizon/run_attention_gated_chunk_horizon.py \
   --mode quick --seed 31
 ```

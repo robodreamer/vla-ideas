@@ -48,15 +48,14 @@ Dynamics augmentation adds 144 simulator-generated demonstrations at broader rat
 Dependencies are NumPy and Matplotlib.
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   temporal_robustness_transfer/run_temporal_robustness_transfer.py --mode full
 ```
 
 Quick sweep:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   temporal_robustness_transfer/run_temporal_robustness_transfer.py \
   --mode quick --output-dir /tmp/temporal_robustness_quick
 ```
@@ -64,7 +63,7 @@ Quick sweep:
 Sanity mode:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   temporal_robustness_transfer/run_temporal_robustness_transfer.py \
   --mode sanity --output-dir /tmp/temporal_robustness_sanity
 ```

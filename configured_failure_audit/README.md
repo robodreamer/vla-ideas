@@ -48,16 +48,15 @@ These checks are demonstrations of defensive metrics, not a production monitor d
 Full deterministic run:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
 PYTHONWARNINGS=error \
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   configured_failure_audit/run_configured_failure_audit.py --seed 31
 ```
 
 Smoke test without replacing checked outputs:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   configured_failure_audit/run_configured_failure_audit.py \
   --smoke --output-dir /tmp/configured_failure_audit_smoke
 ```

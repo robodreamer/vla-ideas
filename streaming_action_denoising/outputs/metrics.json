@@ -5,7 +5,7 @@
     "handoff_compensation": "Separate analytical rollout/blend diagnostic; not attributed to FlashVLA's decoder mechanism.",
     "timing": "Configured fixed-cost scheduling proxy; not wall-clock hardware measurement."
   },
-  "command": "/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python streaming_action_denoising/run_streaming_action_denoising.py --seed 23 --trials 48 --episode-steps 240",
+  "command": "recap_pi/.venv/bin/python streaming_action_denoising/run_streaming_action_denoising.py --seed 23 --trials 48 --episode-steps 240",
   "config": {
     "actuator_gain": 0.88,
     "causal_action_blend": 0.58,

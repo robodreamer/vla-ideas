@@ -748,8 +748,7 @@ def plot_rollout(cfg: Config, seed: int) -> None:
 
 def command_text(trials: int, seed: int) -> str:
     return (
-        "cd /home/andypark/Projects/repos/vla-ideas\n"
-        "/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \\\n"
+        "recap_pi/.venv/bin/python \\\n"
         "  context_chunk_tradeoff/run_context_chunk_tradeoff.py \\\n"
         f"  --trials {trials} --seed {seed}"
     )

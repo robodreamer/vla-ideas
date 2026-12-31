@@ -209,241 +209,212 @@ Each new experiment README and PDF includes a more detailed comparison against i
 
 ## Quick Start
 
-Set up the shared Python environment:
+Clone the repository and set up the shared Python environment from the repository root:
 
 ```bash
-cd recap_pi
-uv sync
+git clone https://github.com/robodreamer/vla-ideas.git
+cd vla-ideas
+uv sync --project recap_pi
 ```
 
 Run the core RECAP demos:
 
 ```bash
-cd recap_pi
-uv run python recap_demo_complex_2d.py
-uv run python recap_demo_game_3d.py
+recap_pi/.venv/bin/python recap_pi/recap_demo_complex_2d.py
+recap_pi/.venv/bin/python recap_pi/recap_demo_game_3d.py
 ```
 
 Run the async chunking comparison:
 
 ```bash
-cd /home/andypark/Projects/playground/vla-ideas
 recap_pi/.venv/bin/python async_chunking_compare/run_async_chunking_compare.py
 ```
 
 Run the prefix-RL chunking toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-python prefix_rl_chunking/run_prefix_rl_chunking.py
-python prefix_rl_chunking/run_prefix_rl_pickplace_2d.py
+recap_pi/.venv/bin/python prefix_rl_chunking/run_prefix_rl_chunking.py
+recap_pi/.venv/bin/python prefix_rl_chunking/run_prefix_rl_pickplace_2d.py
 ```
 
 Run the PACS path-consistent safety toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python path_consistent_safety_filtering/run_pacs_toy.py --trials 180
+recap_pi/.venv/bin/python path_consistent_safety_filtering/run_pacs_toy.py --trials 180
 ```
 
 Run the B-spline action parameterization toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python bspline_action_parameterization/run_bspline_action_toy.py --trials 160
+recap_pi/.venv/bin/python bspline_action_parameterization/run_bspline_action_toy.py --trials 160
 ```
 
 Run the TurboVLA direct-control toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python turbo_vla_direct_control/run_turbo_vla_toy.py --train-steps 480 --eval-episodes 200
+recap_pi/.venv/bin/python turbo_vla_direct_control/run_turbo_vla_toy.py --train-steps 480 --eval-episodes 200
 ```
 
 Run the OFT-inspired systems toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python openvla_oft_systems_toy/run_openvla_oft_systems_toy.py --seed 17 --trials 96
+recap_pi/.venv/bin/python openvla_oft_systems_toy/run_openvla_oft_systems_toy.py --seed 17 --trials 96
 ```
 
 Run the Explorative Policy chunks toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python explorative_policy_chunks/run_explorative_policy_toy.py --steps 900
+recap_pi/.venv/bin/python explorative_policy_chunks/run_explorative_policy_toy.py --steps 900
 ```
 
 Run the anticipatory-context chunking toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python anticipatory_context_chunking/run_anticipatory_context_chunking.py --seed 17 --trials 80 --train-samples 12000 --val-samples 2500 --train-steps 650
+recap_pi/.venv/bin/python anticipatory_context_chunking/run_anticipatory_context_chunking.py --seed 17 --trials 80 --train-samples 12000 --val-samples 2500 --train-steps 650
 ```
 
 Run the context-versus-chunking toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python context_chunk_tradeoff/run_context_chunk_tradeoff.py --trials 120 --seed 17
+recap_pi/.venv/bin/python context_chunk_tradeoff/run_context_chunk_tradeoff.py --trials 120 --seed 17
 ```
 
 Run the BC distribution-shift mysteries toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python bc_distribution_shift_mysteries/run_bc_distribution_shift_mysteries.py --seed 17 --eval-episodes 96
+recap_pi/.venv/bin/python bc_distribution_shift_mysteries/run_bc_distribution_shift_mysteries.py --seed 17 --eval-episodes 96
 ```
 
 Run the S1-inspired demonstration-prompted policy toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python demo_prompted_policy/run_demo_prompted_policy.py --seed 23 --trials-per-cell 6
+recap_pi/.venv/bin/python demo_prompted_policy/run_demo_prompted_policy.py --seed 23 --trials-per-cell 6
 ```
 
 Run the PR-MPPI-inspired constraint-manifold filter toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-PYTHONWARNINGS=error /home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python constraint_manifold_action_filter/run_constraint_manifold_action_filter.py --seed 23 --trials 120 --train-samples 7000 --test-samples 1400
+PYTHONWARNINGS=error recap_pi/.venv/bin/python constraint_manifold_action_filter/run_constraint_manifold_action_filter.py --seed 23 --trials 120 --train-samples 7000 --test-samples 1400
 ```
 
 Run the Memory Anchors-inspired conflict-aware replay toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python conflict_aware_replay/run_conflict_aware_replay.py --seed 17 --seeds 6 --train-episodes 12 --val-episodes 5 --eval-rollouts 32 --initial-steps 650 --train-steps 480 --buffer-sizes 12 32 96 288
+recap_pi/.venv/bin/python conflict_aware_replay/run_conflict_aware_replay.py --seed 17 --seeds 6 --train-episodes 12 --val-episodes 5 --eval-rollouts 32 --initial-steps 650 --train-steps 480 --buffer-sizes 12 32 96 288
 ```
 
 Run the FLARE-inspired retry/reset recovery toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-PYTHONWARNINGS=error /home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python retry_reset_recovery/run_retry_reset_recovery.py --seed 29 --trials 120 --train-demos 48 --max-steps 230
+PYTHONWARNINGS=error recap_pi/.venv/bin/python retry_reset_recovery/run_retry_reset_recovery.py --seed 29 --trials 120 --train-demos 48 --max-steps 230
 ```
 
 Run the FlashVLA-inspired streaming action-denoising toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python streaming_action_denoising/run_streaming_action_denoising.py --seed 23 --trials 48 --episode-steps 240
+recap_pi/.venv/bin/python streaming_action_denoising/run_streaming_action_denoising.py --seed 23 --trials 48 --episode-steps 240
 ```
 
 Run the FreqFM-inspired frequency-conditioned action-flow toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python frequency_conditioned_action_flow/run_frequency_conditioned_action_flow.py
+recap_pi/.venv/bin/python frequency_conditioned_action_flow/run_frequency_conditioned_action_flow.py
 ```
 
 Run the PHABS-inspired force-feedback demonstration toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python force_feedback_demonstration_quality/run_force_feedback_demonstration_quality.py --seed 37 --demo-scenarios 72 --demo-repeats 2 --eval-trials-per-shift 180
+recap_pi/.venv/bin/python force_feedback_demonstration_quality/run_force_feedback_demonstration_quality.py --seed 37 --demo-scenarios 72 --demo-repeats 2 --eval-trials-per-shift 180
 ```
 
 Run the Facet-0-inspired contact-consequence toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-PYTHONWARNINGS=error /home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python contact_consequence_prediction/run_contact_consequence_prediction.py --mode full
+PYTHONWARNINGS=error recap_pi/.venv/bin/python contact_consequence_prediction/run_contact_consequence_prediction.py --mode full
 ```
 
 Run the attention-gated chunk-horizon toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python attention_gated_chunk_horizon/run_attention_gated_chunk_horizon.py --mode full --seed 31
+recap_pi/.venv/bin/python attention_gated_chunk_horizon/run_attention_gated_chunk_horizon.py --mode full --seed 31
 ```
 
 Run the temporal-robustness transfer toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python temporal_robustness_transfer/run_temporal_robustness_transfer.py --mode full
+recap_pi/.venv/bin/python temporal_robustness_transfer/run_temporal_robustness_transfer.py --mode full
 ```
 
 Run the PredVLA-inspired predictive-state correction toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python prediction_error_policy_state/run_prediction_error_policy_state.py --seed 23 --trials 48
+recap_pi/.venv/bin/python prediction_error_policy_state/run_prediction_error_policy_state.py --seed 23 --trials 48
 ```
 
 Run the defense-only configured-failure audit:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python configured_failure_audit/run_configured_failure_audit.py --seed 31
+recap_pi/.venv/bin/python configured_failure_audit/run_configured_failure_audit.py --seed 31
 ```
 
 Run the Zero-WAM-inspired prompt shortcut-resistance toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-PYTHONWARNINGS=error /home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python video_prompt_shortcut_resistance/run_video_prompt_shortcut_resistance.py --mode full --seed 31 --train-episodes 720 --epochs 220 --eval-trials 24
+PYTHONWARNINGS=error recap_pi/.venv/bin/python video_prompt_shortcut_resistance/run_video_prompt_shortcut_resistance.py --mode full --seed 31 --train-episodes 720 --epochs 220 --eval-trials 24
 ```
 
 Run the Instruct-to-Act-inspired asynchronous-control toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-PYTHONWARNINGS=error /home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python instruction_conditioned_async_control/run_instruction_conditioned_async_control.py --seed 41 --trials 64 --episode-steps 260
+PYTHONWARNINGS=error recap_pi/.venv/bin/python instruction_conditioned_async_control/run_instruction_conditioned_async_control.py --seed 41 --trials 64 --episode-steps 260
 ```
 
 Run the local-residual sim-to-real adaptation toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-PYTHONWARNINGS=error /home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python local_residual_sim2real/run_local_residual_sim2real.py
+PYTHONWARNINGS=error recap_pi/.venv/bin/python local_residual_sim2real/run_local_residual_sim2real.py
 ```
 
 Run the CLAP-inspired cross-embodiment world-model toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python cross_embodiment_world_model/run_cross_embodiment_world_model.py --seed 23 --seeds 8 --source-episodes 150 --target-pool-episodes 48 --test-transitions 900 --planning-queries 320 --shots 0 1 2 4 8 16 32 --source-ee-label-fraction 0.01
+recap_pi/.venv/bin/python cross_embodiment_world_model/run_cross_embodiment_world_model.py --seed 23 --seeds 8 --source-episodes 150 --target-pool-episodes 48 --test-transitions 900 --planning-queries 320 --shots 0 1 2 4 8 16 32 --source-ee-label-fraction 0.01
 ```
 
 Run the force-embodiment-gap toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-PYTHONWARNINGS=error /home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python force_embodiment_gap/run_force_embodiment_gap.py --seed 31 --train-episodes 180 --validation-episodes 45 --eval-episodes 120 --sweep-episodes 32
+PYTHONWARNINGS=error recap_pi/.venv/bin/python force_embodiment_gap/run_force_embodiment_gap.py --seed 31 --train-episodes 180 --validation-episodes 45 --eval-episodes 120 --sweep-episodes 32
 ```
 
 Run the grounded online-adaptation toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-PYTHONWARNINGS=error /home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python grounded_online_adaptation/run_grounded_online_adaptation.py
+PYTHONWARNINGS=error recap_pi/.venv/bin/python grounded_online_adaptation/run_grounded_online_adaptation.py
 ```
 
 Run the predictive-error-correction toy:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-PYTHONWARNINGS=error /home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python predictive_error_correction/run_predictive_error_correction.py --seed 23 --trials 64 --train-episodes 180
+PYTHONWARNINGS=error recap_pi/.venv/bin/python predictive_error_correction/run_predictive_error_correction.py --seed 23 --trials 64 --train-episodes 180
 ```
 
 Run the semantic-program-lineage toy from the repository root:
 
 ```bash
-PYTHONWARNINGS=error python semantic_program_lineage/run_semantic_program_lineage.py --seed 13
+PYTHONWARNINGS=error recap_pi/.venv/bin/python semantic_program_lineage/run_semantic_program_lineage.py --seed 13
 ```
 
 Run the causal-interaction-memory toy from the repository root:
 
 ```bash
-PYTHONWARNINGS=error python causal_interaction_memory/run_causal_interaction_memory.py --seed 29 --trials 240 --support-tasks 4 --max-attempts 4
+PYTHONWARNINGS=error recap_pi/.venv/bin/python causal_interaction_memory/run_causal_interaction_memory.py --seed 29 --trials 240 --support-tasks 4 --max-attempts 4
 ```
 
 Run the skill-reset-diagnostics toy from the repository root:
 
 ```bash
-PYTHONWARNINGS=error python skill_reset_diagnostics/run_skill_reset_diagnostics.py --seed 41 --trajectories-per-task 18
+PYTHONWARNINGS=error recap_pi/.venv/bin/python skill_reset_diagnostics/run_skill_reset_diagnostics.py --seed 41 --trajectories-per-task 18
 ```
 
 ## What Gets Generated

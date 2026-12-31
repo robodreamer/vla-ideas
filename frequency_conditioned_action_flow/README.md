@@ -42,8 +42,7 @@ An orthonormal DCT is a change of coordinates, not automatically a better model.
 Use the repository’s established scientific Python environment:
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   frequency_conditioned_action_flow/run_frequency_conditioned_action_flow.py
 ```
 
@@ -51,7 +50,7 @@ Smoke test without overwriting checked outputs:
 
 ```bash
 rm -rf /tmp/frequency-conditioned-action-flow-smoke
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   frequency_conditioned_action_flow/run_frequency_conditioned_action_flow.py \
   --smoke --output-dir /tmp/frequency-conditioned-action-flow-smoke
 ```
@@ -59,7 +58,7 @@ rm -rf /tmp/frequency-conditioned-action-flow-smoke
 Verify the generated package:
 
 ```bash
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python \
+recap_pi/.venv/bin/python \
   frequency_conditioned_action_flow/verify_package.py
 ```
 

@@ -51,6 +51,5 @@ The useful distilled idea is not “use XM as-is for everything,” nor that bes
 ## Run
 
 ```bash
-cd /home/andypark/Projects/repos/vla-ideas
-/home/andypark/Projects/repos/dhb-xr/.pixi/envs/default/bin/python explorative_policy_chunks/run_explorative_policy_toy.py --steps 900
+recap_pi/.venv/bin/python explorative_policy_chunks/run_explorative_policy_toy.py --steps 900
 ```
