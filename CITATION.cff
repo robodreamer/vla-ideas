@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "VLA Ideas"
+authors:
+  - given-names: Andy
+    family-names: Park
+repository-code: "https://github.com/robodreamer/vla-ideas"
+license: MIT
